@@ -34,6 +34,7 @@ public class ControladorMenu implements ActionListener, MouseListener {
 		this.frameprincipal.panelprincipal.BtnModoHistoria.addActionListener(this);
 		this.frameprincipal.panelprincipal.LabelInformacionPersonajes.addMouseListener(this);
 		this.frameprincipal.panelprincipal.LabelManualJuego.addMouseListener(this);
+		this.frameprincipal.manualjuego.LabelVolver.addMouseListener(this);
 
 	}
 
@@ -47,6 +48,11 @@ public class ControladorMenu implements ActionListener, MouseListener {
 			frameprincipal.panelprincipal.setVisible(false);
 			frameprincipal.manualjuego.setVisible(true);
 			
+		}
+		
+		if(arg0.getSource() == frameprincipal.manualjuego.LabelVolver) {
+			frameprincipal.panelprincipal.setVisible(true);
+			frameprincipal.manualjuego.setVisible(false);
 		}
 	}
 
@@ -170,11 +176,7 @@ public class ControladorMenu implements ActionListener, MouseListener {
 		return listaPersonajes;
 	}
 	
-	public static void cerrarmenu(FramePrincipal principal) {
-	principal.panelprincipal.setVisible(false);
-	principal.panelprincipal.setOpaque(false);
-	principal.panelprincipal.setEnabled(false);
-	}
+	
 	
 	public static void abrirmenu(FramePrincipal principal) {
 		principal.panelprincipal.setVisible(true);
