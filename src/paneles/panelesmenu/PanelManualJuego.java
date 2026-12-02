@@ -17,6 +17,7 @@ public class PanelManualJuego extends JPanel {
 	private JLabel LabelTituloCombate;
 	private JLabel LabelDescripcionAtacar;
 	private JLabel LabelDescripcionDescansar;
+	private JLabel LabelArcade;
 
 	/**
 	 * Create the panel.
@@ -50,18 +51,24 @@ public class PanelManualJuego extends JPanel {
 		LabelDescripcionDefensa.setBounds(12, 183, 552, 140);
 		add(LabelDescripcionDefensa);
 		
-		LabelDescripcionDescansar = new JLabel("<html><p><b>Defensa</b>: EL luchador intentara bloquear el golpe <br> del rival. Esta accion tambíen aumenta el cansancio <br> y merma al jugador,pero la mitad. Esta, accion verá marcada por el atributo de Velocidad   que hara que al jugador <br> pueda esquivar el golpe del oponente. <br> En ese caso si el jugador defiende con <br> 26 de puntuación, se aumentaŕa a 13 de cansancio.. </p> </html>");
+		LabelDescripcionDescansar = new JLabel("<html><p><b>Descansar</b>: EL luchador recupera nivel de casnancio.Tambien se realiza "
+				+ "de manera aleatoria en función del atributo del jugador. En ese caso, quedaria indefenso si el rival decide pegar.</p> </html>");
 		LabelDescripcionDescansar.setFont(new Font("FiraCode Nerd Font Med", Font.PLAIN, 14));
-		LabelDescripcionDescansar.setBounds(12, 321, 552, 140);
+		LabelDescripcionDescansar.setBounds(12, 324, 534, 87);
 		add(LabelDescripcionDescansar);
+		
+		LabelArcade = new JLabel("");
+		ImageIcon iconOriginal = new ImageIcon(getClass().getResource("/recursos/arcade.gif"));
+		Image imagenRedimensionada = iconOriginal.getImage().getScaledInstance(630, 630, Image.SCALE_DEFAULT);
+		ImageIcon iconEscalado = new ImageIcon(imagenRedimensionada);
+		LabelArcade.setIcon(iconEscalado);
+		LabelArcade.setBounds(665, 318, 338, 262);
+		add(LabelArcade);
 		
 		LabelFondo = new JLabel("");
 		LabelFondo.setBackground(new Color(255, 190, 111));
 		LabelFondo.setOpaque(true);
 		LabelFondo.setBounds(0, 0, 1003, 580);
 		add(LabelFondo);
-		ImageIcon iconOriginal = new ImageIcon(getClass().getResource("/recursos/FondoManual.png"));
-		Image imagenRedimensionada = iconOriginal.getImage().getScaledInstance(1020, 630, Image.SCALE_DEFAULT);
-		ImageIcon iconEscalado = new ImageIcon(imagenRedimensionada);
 	}
 }
