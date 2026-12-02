@@ -12,18 +12,18 @@ import java.awt.Font;
 public class PanelManualJuego extends JPanel {
 
 	private static final long serialVersionUID = 1L;
-	private JLabel LabelFondo;
-	private JLabel LabelTituloManual;
-	private JLabel LabelTituloCombate;
-	private JLabel LabelDescripcionAtacar;
-	private JLabel LabelDescripcionDescansar;
-	private JLabel LabelArcade;
+	public JLabel LabelFondo;
+	public JLabel LabelTituloManual;
+	public JLabel LabelTituloCombate;
+	public JLabel LabelDescripcionAtacar;
+	public JLabel LabelDescripcionDescansar;
+	public JLabel LabelArcade;
 
 	/**
 	 * Create the panel.
 	 */
 	public PanelManualJuego() {
-		setBounds(100, 100, 1003, 580);
+		setBounds(0, 0, 1003, 580);
 		setLayout(null);
 		
 		LabelTituloManual = new JLabel("Manual del Juego");
@@ -59,10 +59,10 @@ public class PanelManualJuego extends JPanel {
 		
 		LabelArcade = new JLabel("");
 		ImageIcon iconOriginal = new ImageIcon(getClass().getResource("/recursos/arcade.gif"));
-		Image imagenRedimensionada = iconOriginal.getImage().getScaledInstance(630, 630, Image.SCALE_DEFAULT);
+		Image imagenRedimensionada = iconOriginal.getImage().getScaledInstance(330, 530, Image.SCALE_DEFAULT);
 		ImageIcon iconEscalado = new ImageIcon(imagenRedimensionada);
 		LabelArcade.setIcon(iconEscalado);
-		LabelArcade.setBounds(665, 318, 338, 262);
+		LabelArcade.setBounds(665, 99, 338, 469);
 		add(LabelArcade);
 		
 		LabelFondo = new JLabel("");

@@ -27,7 +27,7 @@ public class PanelPrincipal extends JPanel {
 	 * Create the panel.
 	 */
 	public PanelPrincipal() {
-		setBounds(100, 100, 1003, 580);
+		setBounds(0, 0, 1003, 580);
 		setLayout(null);
 		
 		BtnModoEnfrentamiento = new JButton("Modo Enfrentamiento");

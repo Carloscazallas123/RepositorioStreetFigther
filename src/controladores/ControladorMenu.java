@@ -44,7 +44,9 @@ public class ControladorMenu implements ActionListener, MouseListener {
 		}
 
 		if (arg0.getSource() == frameprincipal.panelprincipal.LabelManualJuego) {
-			System.out.println("Entrando al apartado del Manual...");
+			frameprincipal.panelprincipal.setVisible(false);
+			frameprincipal.manualjuego.setVisible(true);
+			
 		}
 	}
 
@@ -167,4 +169,28 @@ public class ControladorMenu implements ActionListener, MouseListener {
 
 		return listaPersonajes;
 	}
+	
+	public static void cerrarmenu(FramePrincipal principal) {
+	principal.panelprincipal.setVisible(false);
+	principal.panelprincipal.setOpaque(false);
+	principal.panelprincipal.setEnabled(false);
+	}
+	
+	public static void abrirmenu(FramePrincipal principal) {
+		principal.panelprincipal.setVisible(true);
+		principal.panelprincipal.setOpaque(true);
+		principal.panelprincipal.setEnabled(true);
+	}
+	
+	public static void cerrarmanual(FramePrincipal principal) {
+		principal.manualjuego.setVisible(false);
+		principal.manualjuego.setOpaque(false);
+		principal.manualjuego.setEnabled(false);
+		}
+		
+		public static void abrirmanual(FramePrincipal principal) {
+			principal.manualjuego.setVisible(true);
+			principal.manualjuego.setOpaque(true);
+			principal.manualjuego.setEnabled(true);
+		}
 }
