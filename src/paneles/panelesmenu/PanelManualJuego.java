@@ -33,8 +33,8 @@ public class PanelManualJuego extends JPanel {
 		LabelTituloCombate.setBounds(12, 45, 299, 44);
 		LabelTituloCombate.setFont(new Font("FiraCode Nerd Font Mono SemBd", Font.BOLD, 17));
 		add(LabelTituloCombate);
-		LabelDescripcionAtacar = new JLabel("<html><p>EL jugador pegara al rival con una fuerza<br> "
-				+ "aleatoria </p> </html>");
+		LabelDescripcionAtacar = new JLabel("<html><p><b>Ataque</b>: EL jugador pegara al rival con una fuerza<br> "
+				+ "aleatoria que maracara el atributo de Potencia y le restará <br> esa puntuacion </p> </html>");
 		LabelDescripcionAtacar.setBounds(12, 86, 709, 44);
 		add(LabelDescripcionAtacar);
 		
