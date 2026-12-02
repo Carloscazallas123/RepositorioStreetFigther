@@ -16,6 +16,7 @@ public class PanelManualJuego extends JPanel {
 	private JLabel LabelTituloManual;
 	private JLabel LabelTituloCombate;
 	private JLabel LabelDescripcionAtacar;
+	private JLabel LabelDescripcionDescansar;
 
 	/**
 	 * Create the panel.
@@ -34,9 +35,25 @@ public class PanelManualJuego extends JPanel {
 		LabelTituloCombate.setFont(new Font("FiraCode Nerd Font Mono SemBd", Font.BOLD, 17));
 		add(LabelTituloCombate);
 		LabelDescripcionAtacar = new JLabel("<html><p><b>Ataque</b>: EL jugador pegara al rival con una fuerza<br> "
-				+ "aleatoria que maracara el atributo de Potencia y le restará <br> esa puntuacion </p> </html>");
-		LabelDescripcionAtacar.setBounds(12, 86, 709, 44);
+				+ "aleatoria que maracara el atributo de Potencia y le restará <br> esa puntuacion de visa al rival"
+				+ ". Además, esa putuacion se le  <br>  restará al propio jugador a su cansancio lo que hará <br> que en algun"
+				+ " momento tenga que descansar. </p> </html>");
+		LabelDescripcionAtacar.setFont(new Font("FiraCode Nerd Font Med", Font.PLAIN, 14));
+		LabelDescripcionAtacar.setBounds(12, 78, 552, 116);
 		add(LabelDescripcionAtacar);
+		
+		JLabel LabelDescripcionDefensa = new JLabel("<html><p><b>Defensa</b>: EL luchador intentara bloquear el golpe <br> "
+				+ "del rival. Esta accion tambíen aumenta el cansancio <br> y merma al jugador,pero la mitad. Esta, "
+				+ "accion verá marcada por el atributo de Velocidad   que hara que al jugador <br> pueda esquivar el golpe del oponente. <br> En ese caso "
+				+ "si el jugador defiende con <br> 26 de puntuación, se aumentaŕa a 13 de cansancio.. </p> </html>");
+		LabelDescripcionDefensa.setFont(new Font("FiraCode Nerd Font Med", Font.PLAIN, 14));
+		LabelDescripcionDefensa.setBounds(12, 183, 552, 140);
+		add(LabelDescripcionDefensa);
+		
+		LabelDescripcionDescansar = new JLabel("<html><p><b>Defensa</b>: EL luchador intentara bloquear el golpe <br> del rival. Esta accion tambíen aumenta el cansancio <br> y merma al jugador,pero la mitad. Esta, accion verá marcada por el atributo de Velocidad   que hara que al jugador <br> pueda esquivar el golpe del oponente. <br> En ese caso si el jugador defiende con <br> 26 de puntuación, se aumentaŕa a 13 de cansancio.. </p> </html>");
+		LabelDescripcionDescansar.setFont(new Font("FiraCode Nerd Font Med", Font.PLAIN, 14));
+		LabelDescripcionDescansar.setBounds(12, 321, 552, 140);
+		add(LabelDescripcionDescansar);
 		
 		LabelFondo = new JLabel("");
 		LabelFondo.setBackground(new Color(255, 190, 111));
@@ -47,5 +64,4 @@ public class PanelManualJuego extends JPanel {
 		Image imagenRedimensionada = iconOriginal.getImage().getScaledInstance(1020, 630, Image.SCALE_DEFAULT);
 		ImageIcon iconEscalado = new ImageIcon(imagenRedimensionada);
 	}
-
 }
