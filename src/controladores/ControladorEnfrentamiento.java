@@ -13,12 +13,15 @@ import objetos.Personaje;
 public class ControladorEnfrentamiento implements ActionListener {
 
 	FramePrincipal frame;
+	Personaje jugador;
+	Personaje cpu;
 	Random random = new Random();
 	
 	
-	public ControladorEnfrentamiento(FramePrincipal frame) {
+	public ControladorEnfrentamiento(FramePrincipal frame, Personaje jugador, Personaje cpu) {
 		this.frame = frame;
-
+		this.jugador = jugador;
+		this.cpu = cpu;
 		frame.panelenfrentamiento.BtnAtacar.addActionListener(this);
 		frame.panelenfrentamiento.BtnDefender.addActionListener(this);
 		frame.panelenfrentamiento.BtnDescansar.addActionListener(this);
@@ -52,13 +55,10 @@ public class ControladorEnfrentamiento implements ActionListener {
 	 */
 	public void turno(String accionJugador) {
 
-		Personaje jugador = frame.jugador;
-		Personaje cpu = frame.cpu;
-
 		// ---------------- 1. LA CPU ELIGE UNA ACCION AL AZAR ----------------
 
 		String accionCpu = "";
-		int numero = random.nextInt(3);   // 0, 1 o 2
+		int numero = (int)(Math.random()*3); // 0, 1 o 2
 		
 		switch(numero) {
 			case 0:
@@ -163,8 +163,6 @@ public class ControladorEnfrentamiento implements ActionListener {
 	}
 	
 	public void actualizarBarras() {
-		Personaje jugador = frame.jugador;
-		Personaje cpu = frame.cpu;
 
 		frame.panelenfrentamiento.BarraVidaJugador.setValue(jugador.getVida());
 		frame.panelenfrentamiento.LabelVidaJugador.setText("" + jugador.getVida());

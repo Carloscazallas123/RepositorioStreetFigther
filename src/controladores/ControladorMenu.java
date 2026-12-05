@@ -93,7 +93,7 @@ public class ControladorMenu implements ActionListener, MouseListener {
 			frameprincipal.panelpersonajes.setVisible(true);
 			frameprincipal.panelprincipal.setVisible(false);
 			frameprincipal.manualjuego.setVisible(false);
-			ControladorSeleccion controladorseleccion = new ControladorSeleccion(frameprincipal);
+			ControladorSeleccion controladorseleccion = new ControladorSeleccion(frameprincipal,this.listapersonajes);
 		}
 
 		if (arg0.getSource() == frameprincipal.panelprincipal.BtnModoHistoria) {

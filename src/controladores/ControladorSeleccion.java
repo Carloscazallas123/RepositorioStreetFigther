@@ -3,18 +3,21 @@ package controladores;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 
 import javax.swing.ImageIcon;
 
 import frameprincipal.FramePrincipal;
+import objetos.Personaje;
 
 public class ControladorSeleccion implements ActionListener{
 	
 		FramePrincipal frame;
+		List<Personaje>listapersonajes;
 
-		public ControladorSeleccion(FramePrincipal frame) {
+		public ControladorSeleccion(FramePrincipal frame,List<Personaje>listapersonajes) {
 			this.frame = frame;
-
+			this.listapersonajes = listapersonajes;
 			// Botones de los personajes
 			frame.panelpersonajes.BtnRyu.addActionListener(this);
 			frame.panelpersonajes.BtnKen.addActionListener(this);
@@ -91,10 +94,20 @@ public class ControladorSeleccion implements ActionListener{
 			// ---------------- SELECCIONAR ----------------
 
 			if (e.getSource() == frame.panelpersonajes.BtnSeleccionar) {
+				Personaje jugador = null;
+				Personaje cpu = null;
 				String nombre = frame.panelpersonajes.personajeMarcado;
-				System.out.println("Personaje elegido: " + nombre);
 
-				// Poner nombre e imagen del jugador en el panel de enfrentamiento
+				for(Personaje personaje : this.listapersonajes) {
+					if(personaje.getNombre().equals(nombre.toUpperCase())) {
+						jugador = personaje;
+						
+					}
+				}
+				
+				cpu = this.listapersonajes.get((int)(Math.random()*this.listapersonajes.size()));
+				System.out.println("Personaje elegido: " + cpu.getNombre());
+				System.out.println("Personaje elegido: " + jugador.getNombre());
 				frame.panelpersonajes.LabelSeleccionado.setText(nombre.toUpperCase());
 				ImageIcon iconOriginal = new ImageIcon(getClass().getResource("/recursos/imagenespersonajes/" + nombre + ".gif"));
 				Image imagenRedimensionada = iconOriginal.getImage().getScaledInstance(260, 290, Image.SCALE_DEFAULT);
@@ -102,7 +115,12 @@ public class ControladorSeleccion implements ActionListener{
 
 				frame.panelpersonajes.setVisible(false);
 				frame.panelenfrentamiento.setVisible(true);
-				ControladorEnfrentamiento controladorenfrentamiento = new ControladorEnfrentamiento(frame);
+				ControladorEnfrentamiento controladorenfrentamiento = new ControladorEnfrentamiento(frame,jugador,cpu);
+				
+				frame.getContentPane().removeAll();
+				frame.getContentPane().add(frame.panelenfrentamiento);
+				frame.revalidate();
+				frame.repaint();
 			}
 
 			// ---------------- VOLVER ----------------
