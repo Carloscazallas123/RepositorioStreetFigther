@@ -40,6 +40,7 @@ public class PanelEnfrentamiento extends JPanel {
 	public JLabel LabelEnergiaEnemigo;
 	public JProgressBar BarraEnergiaJugador;
 	public JProgressBar BarraEnergiaEnemigo;
+	public JLabel LabelInformacion;
 
 	/**
 	 * Create the panel.
@@ -198,12 +199,18 @@ public class PanelEnfrentamiento extends JPanel {
 
 			
 		BtnVolver = new JButton("VOLVER");
-		BtnVolver.setBounds(0, 508, 74, 32);
+		BtnVolver.setBounds(23, 497, 140, 32);
 		BtnVolver.setBackground(new Color(255, 215, 0));   
 		BtnVolver.setForeground(Color.BLACK);
 		BtnVolver.setFocusPainted(false);
 		BtnVolver.setFont(new Font("Impact", Font.PLAIN, 22));
 		BtnVolver.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
 		add(BtnVolver);
+		
+		LabelInformacion = new JLabel("");
+		LabelInformacion.setFont(new Font("Dialog", Font.BOLD, 15));
+		LabelInformacion.setBounds(368, 408, 282, 17);
+		LabelInformacion.setForeground(Color.WHITE);
+		add(LabelInformacion);
 	}
 }

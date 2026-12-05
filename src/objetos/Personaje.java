@@ -30,6 +30,21 @@ public class Personaje {
 		this.fisico = fisico;
 		this.descripcion = descripcion;
 	}
+	
+	public Personaje(Personaje otro) {
+	    this.urlimagen = otro.urlimagen;
+	    this.nombre = otro.nombre;
+	    this.nacionalidad = otro.nacionalidad;
+	    this.edad = otro.edad;
+	    this.altura = otro.altura;
+	    this.peso = otro.peso;
+	    this.potencia = otro.potencia;
+	    this.velocidad = otro.velocidad;
+	    this.vida = 100; 
+	    this.energia = 100; 
+	    this.fisico = otro.fisico;
+	    this.descripcion = otro.descripcion;
+	}
 
 	public String getUrlimagen() {
 		return urlimagen;
@@ -129,7 +144,18 @@ public class Personaje {
 	}
 	
 	public void reiniciar() {
-		vida = 100;
-		energia = 100;
+	System.out.println("Reiniciando personaje: " + this.nombre);
+	this.vida = 100;
+	this.energia = 100;
 	}
+
+	@Override
+	public String toString() {
+		return "Personaje [ nombre=" + nombre + ", nacionalidad=" + nacionalidad + ", edad="
+				+ edad + ", altura=" + altura + ", peso=" + peso + ", potencia=" + potencia + ", velocidad=" + velocidad
+				+ ", vida=" + vida + ", energia=" + energia + ", fisico=" + fisico + ", descripcion=" + descripcion
+				+ "]";
+	}
+	
+	
 }

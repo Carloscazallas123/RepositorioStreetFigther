@@ -1,8 +1,8 @@
 package controladores;
 
-
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 import java.util.Random;
 
 import javax.swing.JOptionPane;
@@ -13,18 +13,51 @@ import objetos.Personaje;
 public class ControladorEnfrentamiento implements ActionListener {
 
 	FramePrincipal frame;
-	Personaje jugador;
-	Personaje cpu;
-	Random random = new Random();
-	
-	
-	public ControladorEnfrentamiento(FramePrincipal frame, Personaje jugador, Personaje cpu) {
+	List<Personaje> listapersonajes;
+	Personaje jugador = null;
+	Personaje cpu = null;
+
+	public ControladorEnfrentamiento(FramePrincipal frame, Personaje j, Personaje c) {
 		this.frame = frame;
-		this.jugador = jugador;
-		this.cpu = cpu;
+		this.listapersonajes = ControladorMenu.rellenarPersonajes();
+
+		for (Personaje p : this.listapersonajes) {
+			if (p.getNombre().equals(j.getNombre())) {
+				this.jugador = new Personaje(p.getUrlimagen(), p.getNombre(), p.getNacionalidad(), p.getEdad(),
+						p.getAltura(), p.getPeso(), p.getPotencia(), p.getVelocidad(), p.getFisico(),
+						p.getDescripcion());
+			}
+
+			if (p.getNombre().equals(c.getNombre())) {
+				this.cpu = new Personaje(p.getUrlimagen(), p.getNombre(), p.getNacionalidad(), p.getEdad(),
+						p.getAltura(), p.getPeso(), p.getPotencia(), p.getVelocidad(), p.getFisico(),
+						p.getDescripcion());
+			}
+		}
+
+		actualizarBarras();
+
+		for (ActionListener al : frame.panelenfrentamiento.BtnAtacar.getActionListeners()) {
+			frame.panelenfrentamiento.BtnAtacar.removeActionListener(al);
+		}
 		frame.panelenfrentamiento.BtnAtacar.addActionListener(this);
+
+		for (ActionListener al : frame.panelenfrentamiento.BtnDefender.getActionListeners()) {
+			frame.panelenfrentamiento.BtnDefender.removeActionListener(al);
+		}
 		frame.panelenfrentamiento.BtnDefender.addActionListener(this);
+
+		for (ActionListener al : frame.panelenfrentamiento.BtnDescansar.getActionListeners()) {
+			frame.panelenfrentamiento.BtnDescansar.removeActionListener(al);
+		}
 		frame.panelenfrentamiento.BtnDescansar.addActionListener(this);
+
+		for (ActionListener al : frame.panelenfrentamiento.BtnVolver.getActionListeners()) {
+			frame.panelenfrentamiento.BtnVolver.removeActionListener(al);
+		}
+		frame.panelenfrentamiento.BtnVolver.addActionListener(this);
+		
+		frame.panelenfrentamiento.LabelKO.setText("VS");
 	}
 
 	@Override
@@ -39,141 +72,215 @@ public class ControladorEnfrentamiento implements ActionListener {
 		if (e.getSource() == frame.panelenfrentamiento.BtnDescansar) {
 			turno("descansar");
 		}
+
+		if (e.getSource() == frame.panelenfrentamiento.BtnVolver) {
+			frame.getContentPane().removeAll();
+			frame.getContentPane().add(frame.panelprincipal);
+			frame.panelprincipal.setVisible(true);
+			frame.revalidate();
+			frame.repaint();
+
+		}
 	}
 
-	/**
-	 * Devuelve un numero al azar entre 1 y valor * 2.
-	 * Ejemplo: con potencia 8 -> numero entre 1 y 16.
-	 */
-	public int aleatorio(int valor) {
-		return random.nextInt(valor * 2) + 1;
-	}
-
-	/**
-	 * Un turno completo: el jugador hace su accion, la CPU elige una al azar
-	 * y se aplican las reglas.
-	 */
 	public void turno(String accionJugador) {
 
-		// ---------------- 1. LA CPU ELIGE UNA ACCION AL AZAR ----------------
-
-		String accionCpu = "";
-		int numero = (int)(Math.random()*3); // 0, 1 o 2
-		
-		switch(numero) {
-			case 0:
-				accionCpu = "atacar";
-				break;
-			case 1:
-				accionCpu = "defender";
-				break;
-			case 2: 
-				accionCpu = "descansar";
-				break;
+		if (jugador.getVida() <= 0 || cpu.getVida() <= 0) {
+			frame.getContentPane().removeAll();
+			frame.getContentPane().add(frame.panelprincipal);
+			frame.panelprincipal.setVisible(true);
+			frame.revalidate();
+			frame.repaint();
+			return;
 		}
-		// ---------------- 2. CADA UNO SACA SU VALOR Y GASTA / RECUPERA CANSANCIO ----------------
 
 		int valorJugador = 0;
 		int valorCpu = 0;
+		String accionCpu = "";
+		int numero = (int) (Math.random() * 3);
 
-		// Jugador
+		switch (numero) {
+		case 0:
+			accionCpu = "atacar";
+			break;
+		case 1:
+			accionCpu = "defender";
+			break;
+		case 2:
+			accionCpu = "descansar";
+			break;
+		}
+
 		if (accionJugador.equals("atacar")) {
-			valorJugador = aleatorio(jugador.getPotencia());
-			jugador.setEnergia(jugador.getEnergia() - valorJugador);
+			if (jugador.getEnergia() < 0) {
+				System.out.println("Falta de energia");
+			} else {
+				valorJugador = (int) (Math.random() * jugador.getPotencia());
+			}
+
 		}
 		if (accionJugador.equals("defender")) {
-			valorJugador = aleatorio(jugador.getVelocidad());
-			jugador.setEnergia(jugador.getEnergia() - valorJugador / 2);
+			if (jugador.getEnergia() <= 0) {
+				System.out.println("Falta de energia");
+			} else {
+				valorJugador = (int) (Math.random() * jugador.getVelocidad());
+			}
 		}
 		if (accionJugador.equals("descansar")) {
-			valorJugador = aleatorio(jugador.getFisico());
-			jugador.setEnergia(jugador.getEnergia() + valorJugador);
+			valorJugador = (int) (Math.random() * jugador.getFisico());
 		}
 
-		// CPU
 		if (accionCpu.equals("atacar")) {
-			valorCpu = aleatorio(cpu.getPotencia());
-			cpu.setEnergia(cpu.getEnergia() - valorCpu);
+			if (jugador.getEnergia() <= 0) {
+				System.out.println("Falta de energia");
+			} else {
+				valorCpu = (int) (Math.random() * cpu.getPotencia());
+			}
 		}
+
 		if (accionCpu.equals("defender")) {
-			valorCpu = aleatorio(cpu.getVelocidad());
-			cpu.setEnergia(cpu.getEnergia() - valorCpu / 2);
+			if (jugador.getEnergia() <= 0) {
+				System.out.println("Falta de energia");
+			} else {
+				valorCpu = (int) (Math.random() * cpu.getVelocidad());
+			}
+
 		}
 		if (accionCpu.equals("descansar")) {
-			valorCpu = aleatorio(cpu.getFisico());
+			valorCpu = (int) (Math.random() * cpu.getFisico());
+		}
+
+		if (accionJugador.equals("atacar") && accionCpu.equals("atacar")) {
+			if (!(jugador.getEnergia() < valorJugador)) {
+				cpu.setVida(cpu.getVida() - valorJugador);
+				jugador.setEnergia(jugador.getEnergia() - valorJugador);
+			}
+			if (!(cpu.getEnergia() < valorCpu)) {
+				jugador.setVida(jugador.getVida() - valorCpu);
+				cpu.setEnergia(cpu.getEnergia() - valorCpu);
+			}
+		}
+
+		if (accionJugador.equals("atacar") && accionCpu.equals("defender")) {
+			if (cpu.getEnergia() > valorCpu && jugador.getEnergia() > valorJugador) {
+				cpu.setEnergia(cpu.getEnergia() - valorCpu / 2);
+				if (valorJugador > valorCpu) {
+					cpu.setVida(cpu.getVida() - (valorJugador - valorCpu));
+					jugador.setEnergia(jugador.getEnergia() - valorJugador);
+				}
+			}
+		}
+
+		if (accionJugador.equals("atacar") && accionCpu.equals("descansar")) {
+			cpu.setEnergia(cpu.getEnergia() + valorCpu);
+			if (!(jugador.getEnergia() < valorJugador)) {
+				cpu.setVida(cpu.getVida() - valorJugador);
+				jugador.setEnergia(jugador.getEnergia() - valorJugador);
+			}
+		}
+
+		if (accionJugador.equals("defender") && accionCpu.equals("atacar")) {
+			jugador.setEnergia(jugador.getEnergia() - valorJugador / 2);
+			if (valorCpu > valorJugador) {
+				if (!(cpu.getEnergia() < valorCpu)) {
+					jugador.setVida(jugador.getVida() - (valorCpu - valorJugador));
+					cpu.setEnergia(cpu.getEnergia() - valorCpu);
+				}
+			}
+		}
+
+		if (accionJugador.equals("defender") && accionCpu.equals("defender")) {
+			if (jugador.getEnergia() > valorJugador / 2) {
+				jugador.setEnergia(jugador.getEnergia() - valorJugador / 2);
+			}
+			if (cpu.getEnergia() > valorCpu / 2) {
+				cpu.setEnergia(cpu.getEnergia() - valorCpu / 2);
+			}
+		}
+
+		if (accionJugador.equals("defender") && accionCpu.equals("descansar")) {
+			if (jugador.getEnergia() > valorJugador / 2) {
+				jugador.setEnergia(jugador.getEnergia() - valorJugador / 2);
+			}
 			cpu.setEnergia(cpu.getEnergia() + valorCpu);
 		}
 
-		// ---------------- 3. SE APLICAN LAS REGLAS A LA VIDA ----------------
-
-		// Ataca / Ataca -> los dos reciben el golpe del otro
-		if (accionJugador.equals("atacar") && accionCpu.equals("atacar")) {
-			cpu.setVida(cpu.getVida() - valorJugador);
-			jugador.setVida(jugador.getVida() - valorCpu);
-		}
-
-		// Jugador ataca / CPU defiende -> solo hace daño si el ataque es mayor que la defensa
-		if (accionJugador.equals("atacar") && accionCpu.equals("defender")) {
-			if (valorJugador > valorCpu) {
-				cpu.setVida(cpu.getVida() - (valorJugador - valorCpu));
-			}
-		}
-
-		// Jugador ataca / CPU descansa -> golpe completo a la CPU
-		if (accionJugador.equals("atacar") && accionCpu.equals("descansar")) {
-			cpu.setVida(cpu.getVida() - valorJugador);
-		}
-
-		// Jugador defiende / CPU ataca -> solo hace daño si el ataque es mayor que la defensa
-		if (accionJugador.equals("defender") && accionCpu.equals("atacar")) {
-			if (valorCpu > valorJugador) {
-				jugador.setVida(jugador.getVida() - (valorCpu - valorJugador));
-			}
-		}
-
-		// Jugador descansa / CPU ataca -> golpe completo al jugador
 		if (accionJugador.equals("descansar") && accionCpu.equals("atacar")) {
-			jugador.setVida(jugador.getVida() - valorCpu);
+			jugador.setEnergia(jugador.getEnergia() + valorJugador);
+			if (!(cpu.getEnergia() < valorCpu)) {
+				jugador.setVida(jugador.getVida() - valorCpu);
+				cpu.setEnergia(cpu.getEnergia() - valorCpu);
+			}
 		}
 
-		// El resto de casos (defiende/defiende, defiende/descansa, descansa/defiende,
-		// descansa/descansa) no cambian la vida: nadie ataca.
+		if (accionJugador.equals("descansar") && accionCpu.equals("defender")) {
+			jugador.setEnergia(jugador.getEnergia() + valorJugador);
+			if (cpu.getEnergia() > valorCpu / 2) {
+				cpu.setEnergia(cpu.getEnergia() - valorCpu / 2);
+			}
+		}
 
-		// ---------------- 4. MOSTRAR RESULTADO ----------------
+		if (accionJugador.equals("descansar") && accionCpu.equals("descansar")) {
+			jugador.setEnergia(jugador.getEnergia() + valorJugador);
+			cpu.setEnergia(cpu.getEnergia() + valorCpu);
+		}
+		
 
-		System.out.println("Tu: " + accionJugador + " (" + valorJugador + ")   CPU: " + accionCpu + " (" + valorCpu + ")");
+		
+		
+		String resultado = "Tu: " + accionJugador + " (" + valorJugador + ")   CPU: " + accionCpu + " (" + valorCpu + ")";
+		frame.panelenfrentamiento.LabelInformacion.setText(resultado);
 		actualizarBarras();
 
-		// ---------------- 5. ¿ALGUIEN HA PERDIDO? ----------------
-
-		if (jugador.getVida() == 0 || cpu.getVida() == 0) {
+		if (jugador.getVida() <= 0 || cpu.getVida() <= 0) {
 			frame.panelenfrentamiento.LabelKO.setText("KO");
 
-			if (cpu.getVida() == 0) {
-				JOptionPane.showMessageDialog(frame, "¡HAS GANADO! " + jugador.getNombre() + " derrota a " + cpu.getNombre());
+			if (jugador.getVida() <= 0 && cpu.getVida() <= 0) {
+				if (valorCpu > valorJugador) {
+					JOptionPane.showMessageDialog(frame,
+							"¡HAS GANADO! " + jugador.getNombre() + " derrota a " + cpu.getNombre());
+				} else {
+					JOptionPane.showMessageDialog(frame,
+							"¡HAS PERDIDO! " + cpu.getNombre() + " derrota a " + jugador.getNombre());
+				}
+			} else if (cpu.getVida() <= 0) {
+				JOptionPane.showMessageDialog(frame,
+						"¡HAS GANADO! " + jugador.getNombre() + " derrota a " + cpu.getNombre());
 			} else {
-				JOptionPane.showMessageDialog(frame, "HAS PERDIDO... " + cpu.getNombre() + " derrota a " + jugador.getNombre());
+				JOptionPane.showMessageDialog(frame,
+						"¡HAS PERDIDO! " + cpu.getNombre() + " derrota a " + jugador.getNombre());
 			}
-
-			// Volver al menu
-			frame.panelenfrentamiento.LabelKO.setText("VS");
-			frame.panelenfrentamiento.setVisible(false);
+			frame.getContentPane().removeAll();
+			frame.getContentPane().add(frame.panelprincipal);
 			frame.panelprincipal.setVisible(true);
+			frame.revalidate();
+			frame.repaint();
+			return;
 		}
 	}
-	
-	public void actualizarBarras() {
 
+	public void actualizarBarras() {
+		System.out.println("Vida del jugador: " + jugador.getVida());
 		frame.panelenfrentamiento.BarraVidaJugador.setValue(jugador.getVida());
 		frame.panelenfrentamiento.LabelVidaJugador.setText("" + jugador.getVida());
-		frame.panelenfrentamiento.BarraEnergiaJugador.setValue(jugador.getEnergia());
-		frame.panelenfrentamiento.LabelEnergiaJugador.setText("" + jugador.getEnergia());
+		if (jugador.getEnergia() > 0) {
+			frame.panelenfrentamiento.BarraEnergiaJugador.setValue(jugador.getEnergia());
+			frame.panelenfrentamiento.LabelEnergiaJugador.setText("" + jugador.getEnergia());
+		} else {
+			frame.panelenfrentamiento.BarraEnergiaJugador.setValue(0);
+			frame.panelenfrentamiento.LabelEnergiaJugador.setText("" + 0);
+		}
 
+		System.out.println("Vida del cpu: " + cpu.getVida());
 		frame.panelenfrentamiento.BarraVidaEnemigo.setValue(cpu.getVida());
 		frame.panelenfrentamiento.LabelVidaEnemigo.setText("" + cpu.getVida());
-		frame.panelenfrentamiento.BarraEnergiaEnemigo.setValue(cpu.getEnergia());
-		frame.panelenfrentamiento.LabelEnergiaEnemigo.setText("" + cpu.getEnergia());
-		
-		
+		if (cpu.getEnergia() > 0) {
+			frame.panelenfrentamiento.BarraEnergiaEnemigo.setValue(cpu.getEnergia());
+			frame.panelenfrentamiento.LabelEnergiaEnemigo.setText("" + cpu.getEnergia());
+		} else {
+			frame.panelenfrentamiento.BarraEnergiaEnemigo.setValue(0);
+			frame.panelenfrentamiento.LabelEnergiaEnemigo.setText("" + 0);
+		}
+
 	}
 }
