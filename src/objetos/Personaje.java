@@ -10,11 +10,13 @@ public class Personaje {
 	private int peso;
 	private int potencia;
 	private int velocidad;
+	private int vida;
+	private int energia;
 	private int fisico;
 	private String descripcion;
 
 	public Personaje(String urlimagen, String nombre, String nacionalidad, int edad, double altura, int peso,
-			int potencia, int velocidad, int fisico, String descripcion) {
+			int potencia, int velocidad,int fisico, String descripcion) {
 		this.urlimagen = urlimagen;
 		this.nombre = nombre;
 		this.nacionalidad = nacionalidad;
@@ -23,6 +25,8 @@ public class Personaje {
 		this.peso = peso;
 		this.potencia = potencia;
 		this.velocidad = velocidad;
+		this.vida = 100;
+		this.energia = 100;
 		this.fisico = fisico;
 		this.descripcion = descripcion;
 	}
@@ -90,7 +94,24 @@ public class Personaje {
 	public void setVelocidad(int velocidad) {
 		this.velocidad = velocidad;
 	}
+	
+	public int getVida() {
+		return vida;
+	}
 
+	public void setVida(int vida) {
+		this.vida = vida;
+	}
+
+	
+	public int getEnergia() {
+		return energia;
+	}
+
+	public void setEnergia(int energia) {
+		this.energia = energia;
+	}
+	
 	public int getFisico() {
 		return fisico;
 	}
@@ -106,5 +127,9 @@ public class Personaje {
 	public void setDescripcion(String descripcion) {
 		this.descripcion = descripcion;
 	}
-
+	
+	public void reiniciar() {
+		vida = 100;
+		energia = 100;
+	}
 }

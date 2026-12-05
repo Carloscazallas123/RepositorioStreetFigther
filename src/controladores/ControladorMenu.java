@@ -41,7 +41,6 @@ public class ControladorMenu implements ActionListener, MouseListener {
 	@Override
 	public void mouseClicked(MouseEvent arg0) {
 		if (arg0.getSource() == frameprincipal.panelprincipal.LabelInformacionPersonajes) {
-			System.out.println("Entrando al apartado de personajes...");
 		}
 
 		if (arg0.getSource() == frameprincipal.panelprincipal.LabelManualJuego) {
@@ -91,7 +90,10 @@ public class ControladorMenu implements ActionListener, MouseListener {
 		}
 
 		if (arg0.getSource() == frameprincipal.panelprincipal.BtnModoEnfrentamiento) {
-			System.out.println("Entrando al modo enfrentamiento...");
+			frameprincipal.panelpersonajes.setVisible(true);
+			frameprincipal.panelprincipal.setVisible(false);
+			frameprincipal.manualjuego.setVisible(false);
+			ControladorSeleccion controladorseleccion = new ControladorSeleccion(frameprincipal);
 		}
 
 		if (arg0.getSource() == frameprincipal.panelprincipal.BtnModoHistoria) {
