@@ -41,18 +41,23 @@ public class ControladorMenu implements ActionListener, MouseListener {
 	@Override
 	public void mouseClicked(MouseEvent arg0) {
 		if (arg0.getSource() == frameprincipal.panelprincipal.LabelInformacionPersonajes) {
-			System.out.println("Entrando al apartado de personajes...");
 		}
 
 		if (arg0.getSource() == frameprincipal.panelprincipal.LabelManualJuego) {
-			frameprincipal.panelprincipal.setVisible(false);
+			frameprincipal.getContentPane().removeAll(); 
+			frameprincipal.getContentPane().add(frameprincipal.manualjuego); 
 			frameprincipal.manualjuego.setVisible(true);
+			frameprincipal.getContentPane().revalidate();
+			frameprincipal.getContentPane().repaint();
 			
 		}
 		
 		if(arg0.getSource() == frameprincipal.manualjuego.LabelVolver) {
+			frameprincipal.getContentPane().removeAll(); 
+			frameprincipal.getContentPane().add(frameprincipal.panelprincipal); 
 			frameprincipal.panelprincipal.setVisible(true);
-			frameprincipal.manualjuego.setVisible(false);
+			frameprincipal.getContentPane().revalidate();
+			frameprincipal.getContentPane().repaint();
 		}
 	}
 
@@ -91,7 +96,12 @@ public class ControladorMenu implements ActionListener, MouseListener {
 		}
 
 		if (arg0.getSource() == frameprincipal.panelprincipal.BtnModoEnfrentamiento) {
-			System.out.println("Entrando al modo enfrentamiento...");
+			frameprincipal.getContentPane().removeAll(); 
+			frameprincipal.getContentPane().add(frameprincipal.panelpersonajes); 
+			frameprincipal.panelpersonajes.setVisible(true);
+			frameprincipal.getContentPane().revalidate();
+			frameprincipal.getContentPane().repaint();
+			ControladorSeleccion controladorseleccion = new ControladorSeleccion(frameprincipal,this.listapersonajes);
 		}
 
 		if (arg0.getSource() == frameprincipal.panelprincipal.BtnModoHistoria) {
@@ -120,7 +130,7 @@ public class ControladorMenu implements ActionListener, MouseListener {
 				27,
 				"Descendiente de una rica familia estadounidense, su padre pagó para formarle en kárate. Discípulo de Gouken igual que Ryu pretende ser el mejor luchador del mundo, por encima de Ryu."));
 
-		// 3. GUILE
+	
 		listaPersonajes.add(new Personaje("/recursos/imagenespersonajes/guile.gif", "GUILE", "EEUU", 42, 1.85, 100, 34,
 				25, 31,
 				"Ingresa al torneo para poner a M.Bison bajo custodia por ser el asesino de su mejor amigo Charlie, sólo la victoria sobre el mismo le hará enfrentarse a él y poder derrotarlo."));
@@ -149,11 +159,11 @@ public class ControladorMenu implements ActionListener, MouseListener {
 				38, 22, 30,
 				"Luchador ruso acostumbrado a entrenar con grandes osos. Es un luchador lento, pero si logra agarrarte, estás acabado. Ingresa al evento por motivos económicos."));
 
-		listaPersonajes.add(new Personaje("/recursos/imagenespersonajes/deejay.gif", "DEE JAY", "JAMAICA", 31, 1.89, 87,
+		listaPersonajes.add(new Personaje("/recursos/imagenespersonajes/deejay.gif", "DEEJAY", "JAMAICA", 31, 1.89, 87,
 				28, 28, 34,
 				"Cantante que se interesó en un torneo de lucha como medio para ganar popularidad. Su fortaleza viene de un desastre en un concierto que le hizo ganar una onda expansiva en sus puños."));
 
-		listaPersonajes.add(new Personaje("/recursos/imagenespersonajes/thawk.gif", "T.HAWK", "MEXICO", 39, 2.06, 112,
+		listaPersonajes.add(new Personaje("/recursos/imagenespersonajes/thawk.gif", "THAWK", "MEXICO", 39, 2.06, 112,
 				36, 24, 30,
 				"Ingresa al torneo para vengar a sus compatriotas indios nativos, ya que M.Bison destruyó su asentamiento por el oro y la cantidad de riquezas que poseían."));
 
@@ -169,7 +179,7 @@ public class ControladorMenu implements ActionListener, MouseListener {
 				37, 31, 22,
 				"Integrante de Shadaloo, ingresa al torneo por venganza contra Ryu que años antes en una pelea le causó la cicatriz que tiene en el pecho."));
 
-		listaPersonajes.add(new Personaje("/recursos/imagenespersonajes/mbison.gif", "M.BISON", "DESCONOCIDA", 51, 2.10,
+		listaPersonajes.add(new Personaje("/recursos/imagenespersonajes/mbison.gif", "MBISON", "DESCONOCIDA", 51, 2.10,
 				115, 34, 32, 34,
 				"Líder de la organización criminal de Shadaloo. Es el organizador principal del torneo, aunque realmente es una tapadera, es un contrabandista de armas y drogas cegado por el poder."));
 

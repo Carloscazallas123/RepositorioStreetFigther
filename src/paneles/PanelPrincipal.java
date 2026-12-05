@@ -56,7 +56,7 @@ public class PanelPrincipal extends JPanel {
 		
 		LabelLogo = new JLabel("");
 		iconOriginal = new ImageIcon(getClass().getResource("/recursos/ImagenLogo.png"));
-		imagenRedimensionada = iconOriginal.getImage().getScaledInstance(420, 220, Image.SCALE_DEFAULT);
+		imagenRedimensionada = iconOriginal.getImage().getScaledInstance(120, 120, Image.SCALE_DEFAULT);
 		iconEscalado = new ImageIcon(imagenRedimensionada);
 		LabelLogo.setIcon(iconEscalado);
 		LabelLogo.setBounds(485, 26, 465, 324);

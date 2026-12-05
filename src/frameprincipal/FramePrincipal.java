@@ -1,21 +1,25 @@
 package frameprincipal;
 
 import java.awt.EventQueue;
+import java.util.List;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
 
 import controladores.ControladorMenu;
+import objetos.Personaje;
+import paneles.PanelEnfrentamiento;
 import paneles.PanelPrincipal;
 import paneles.panelesmenu.PanelManualJuego;
+import paneles.panelesmenu.PanelPersonajes;
 
 public class FramePrincipal extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	public PanelPrincipal panelprincipal = new PanelPrincipal();
 	public PanelManualJuego manualjuego = new PanelManualJuego();
-
+	public PanelPersonajes panelpersonajes = new PanelPersonajes();
+	public PanelEnfrentamiento panelenfrentamiento = new PanelEnfrentamiento();
+	
 	/**
 	 * Launch the application.
 	 */
@@ -42,12 +46,6 @@ public class FramePrincipal extends JFrame {
 		setTitle("Street Fighter");
 		panelprincipal.setBounds(0, 0, 1003, 580);
 		add(panelprincipal);
-		
-		manualjuego.setBounds(0, 0, 1003, 580);
-		manualjuego.setVisible(false);
-		manualjuego.setOpaque(false);
-		manualjuego.setEnabled(false);
-		add(manualjuego);
 		
 
 	}
