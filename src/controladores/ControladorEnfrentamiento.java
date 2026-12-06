@@ -23,15 +23,11 @@ public class ControladorEnfrentamiento implements ActionListener {
 
 		for (Personaje p : this.listapersonajes) {
 			if (p.getNombre().equals(j.getNombre())) {
-				this.jugador = new Personaje(p.getUrlimagen(), p.getNombre(), p.getNacionalidad(), p.getEdad(),
-						p.getAltura(), p.getPeso(), p.getPotencia(), p.getVelocidad(), p.getFisico(),
-						p.getDescripcion());
+				this.jugador = p;
 			}
 
 			if (p.getNombre().equals(c.getNombre())) {
-				this.cpu = new Personaje(p.getUrlimagen(), p.getNombre(), p.getNacionalidad(), p.getEdad(),
-						p.getAltura(), p.getPeso(), p.getPotencia(), p.getVelocidad(), p.getFisico(),
-						p.getDescripcion());
+				this.cpu = p;
 			}
 		}
 
@@ -56,7 +52,7 @@ public class ControladorEnfrentamiento implements ActionListener {
 			frame.panelenfrentamiento.BtnVolver.removeActionListener(al);
 		}
 		frame.panelenfrentamiento.BtnVolver.addActionListener(this);
-		
+
 		frame.panelenfrentamiento.LabelKO.setText("VS");
 	}
 
@@ -224,11 +220,9 @@ public class ControladorEnfrentamiento implements ActionListener {
 			jugador.setEnergia(jugador.getEnergia() + valorJugador);
 			cpu.setEnergia(cpu.getEnergia() + valorCpu);
 		}
-		
 
-		
-		
-		String resultado = "Tu: " + accionJugador + " (" + valorJugador + ")   CPU: " + accionCpu + " (" + valorCpu + ")";
+		String resultado = "Tu: " + accionJugador + " (" + valorJugador + ")   CPU: " + accionCpu + " (" + valorCpu
+				+ ")";
 		frame.panelenfrentamiento.LabelInformacion.setText(resultado);
 		actualizarBarras();
 

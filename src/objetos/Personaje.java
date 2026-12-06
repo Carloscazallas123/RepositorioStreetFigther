@@ -14,9 +14,10 @@ public class Personaje {
 	private int energia;
 	private int fisico;
 	private String descripcion;
+	boolean desbloqueado;
 
 	public Personaje(String urlimagen, String nombre, String nacionalidad, int edad, double altura, int peso,
-			int potencia, int velocidad,int fisico, String descripcion) {
+			int potencia, int velocidad,int fisico, String descripcion, boolean des) {
 		this.urlimagen = urlimagen;
 		this.nombre = nombre;
 		this.nacionalidad = nacionalidad;
@@ -29,21 +30,7 @@ public class Personaje {
 		this.energia = 100;
 		this.fisico = fisico;
 		this.descripcion = descripcion;
-	}
-	
-	public Personaje(Personaje otro) {
-	    this.urlimagen = otro.urlimagen;
-	    this.nombre = otro.nombre;
-	    this.nacionalidad = otro.nacionalidad;
-	    this.edad = otro.edad;
-	    this.altura = otro.altura;
-	    this.peso = otro.peso;
-	    this.potencia = otro.potencia;
-	    this.velocidad = otro.velocidad;
-	    this.vida = 100; 
-	    this.energia = 100; 
-	    this.fisico = otro.fisico;
-	    this.descripcion = otro.descripcion;
+		this.desbloqueado = des;
 	}
 
 	public String getUrlimagen() {
@@ -143,6 +130,16 @@ public class Personaje {
 		this.descripcion = descripcion;
 	}
 	
+	
+	
+	public boolean isDesbloqueado() {
+		return desbloqueado;
+	}
+
+	public void setDesbloqueado(boolean desbloqueado) {
+		this.desbloqueado = desbloqueado;
+	}
+
 	public void reiniciar() {
 	System.out.println("Reiniciando personaje: " + this.nombre);
 	this.vida = 100;

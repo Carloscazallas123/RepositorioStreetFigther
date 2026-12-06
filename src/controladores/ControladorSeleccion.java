@@ -23,6 +23,47 @@ public class ControladorSeleccion implements ActionListener{
 			frame.panelpersonajes.BtnChunLi.addActionListener(this);
 			frame.panelpersonajes.BtnGuile.addActionListener(this);
 			frame.panelpersonajes.BtnBlanka.addActionListener(this);
+			
+			for(Personaje p : this.listapersonajes) {
+				if(p.getNombre().equals(frame.panelpersonajes.BtnZangief.getText()) && p.isDesbloqueado() != true) {
+					frame.panelpersonajes.BtnZangief.setEnabled(false);
+				}
+				if(p.getNombre().equals(frame.panelpersonajes.BtnDhalsim.getText()) && p.isDesbloqueado() != true) {
+					frame.panelpersonajes.BtnDhalsim.setEnabled(false);
+				}
+				
+				if(p.getNombre().equals(frame.panelpersonajes.BtnEHonda.getText()) && p.isDesbloqueado() != true) {
+					frame.panelpersonajes.BtnEHonda.setEnabled(false);
+				}
+				
+				if(p.getNombre().equals(frame.panelpersonajes.BtnCammy.getText()) && p.isDesbloqueado() != true) {
+					frame.panelpersonajes.BtnCammy.setEnabled(false);
+				}
+				
+				if(p.getNombre().equals(frame.panelpersonajes.BtnDeejay.getText()) && p.isDesbloqueado() != true) {
+					frame.panelpersonajes.BtnDeejay.setEnabled(false);
+				}
+				
+				if(p.getNombre().equals(frame.panelpersonajes.BtnTHawk.getText()) && p.isDesbloqueado() != true) {
+					frame.panelpersonajes.BtnTHawk.setEnabled(false);
+				}
+				
+				if(p.getNombre().equals(frame.panelpersonajes.BtnBalrog.getText()) && p.isDesbloqueado() != true) {
+					frame.panelpersonajes.BtnBalrog.setEnabled(false);
+				}
+				
+				if(p.getNombre().equals(frame.panelpersonajes.BtnVega.getText()) && p.isDesbloqueado() != true) {
+					frame.panelpersonajes.BtnVega.setEnabled(false);
+				}
+				
+				if(p.getNombre().equals(frame.panelpersonajes.BtnSagat.getText()) && p.isDesbloqueado() != true) {
+					frame.panelpersonajes.BtnSagat.setEnabled(false);
+				}
+				
+				if(p.getNombre().equals(frame.panelpersonajes.BtnMBison.getText()) && p.isDesbloqueado() != true) {
+					frame.panelpersonajes.BtnMBison.setEnabled(false);
+				}
+			}
 			frame.panelpersonajes.BtnZangief.addActionListener(this);
 			frame.panelpersonajes.BtnDhalsim.addActionListener(this);
 			frame.panelpersonajes.BtnEHonda.addActionListener(this);
