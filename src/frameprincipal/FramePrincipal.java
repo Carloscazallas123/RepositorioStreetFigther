@@ -1,14 +1,13 @@
 package frameprincipal;
 
 import java.awt.EventQueue;
-import java.util.List;
 
 import javax.swing.JFrame;
 
 import controladores.ControladorMenu;
-import objetos.Personaje;
 import paneles.PanelEnfrentamiento;
 import paneles.PanelPrincipal;
+import paneles.panelesmenu.PanelDatosPersonajes;
 import paneles.panelesmenu.PanelManualJuego;
 import paneles.panelesmenu.PanelPersonajes;
 
@@ -19,6 +18,7 @@ public class FramePrincipal extends JFrame {
 	public PanelManualJuego manualjuego = new PanelManualJuego();
 	public PanelPersonajes panelpersonajes = new PanelPersonajes();
 	public PanelEnfrentamiento panelenfrentamiento = new PanelEnfrentamiento();
+	public PanelDatosPersonajes paneldatospersonajes = new PanelDatosPersonajes();
 	
 	/**
 	 * Launch the application.

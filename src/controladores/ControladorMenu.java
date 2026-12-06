@@ -41,6 +41,12 @@ public class ControladorMenu implements ActionListener, MouseListener {
 	@Override
 	public void mouseClicked(MouseEvent arg0) {
 		if (arg0.getSource() == frameprincipal.panelprincipal.LabelInformacionPersonajes) {
+			frameprincipal.getContentPane().removeAll(); 
+			frameprincipal.getContentPane().add(frameprincipal.paneldatospersonajes); 
+			frameprincipal.paneldatospersonajes.setVisible(true);
+			frameprincipal.getContentPane().revalidate();
+			frameprincipal.getContentPane().repaint();
+			ControladorDatosPersonajes controladorpersonajes = new ControladorDatosPersonajes(this.frameprincipal,this.listapersonajes);
 		}
 
 		if (arg0.getSource() == frameprincipal.panelprincipal.LabelManualJuego) {
