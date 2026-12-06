@@ -56,10 +56,10 @@ public class PanelPrincipal extends JPanel {
 		
 		LabelLogo = new JLabel("");
 		iconOriginal = new ImageIcon(getClass().getResource("/recursos/ImagenLogo.png"));
-		imagenRedimensionada = iconOriginal.getImage().getScaledInstance(120, 120, Image.SCALE_DEFAULT);
+		imagenRedimensionada = iconOriginal.getImage().getScaledInstance(320, 220, Image.SCALE_DEFAULT);
 		iconEscalado = new ImageIcon(imagenRedimensionada);
 		LabelLogo.setIcon(iconEscalado);
-		LabelLogo.setBounds(485, 26, 465, 324);
+		LabelLogo.setBounds(554, 25, 465, 324);
 		add(LabelLogo);
 		
 		LabelMusica = new JLabel("Musica:");
