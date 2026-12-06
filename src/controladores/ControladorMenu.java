@@ -27,7 +27,7 @@ public class ControladorMenu implements ActionListener, MouseListener {
 	public ControladorMenu(FramePrincipal frameprincipal)
 			throws UnsupportedAudioFileException, IOException, LineUnavailableException {
 		this.frameprincipal = frameprincipal;
-		this.clip = reproducirmusica();
+		this.clip =  reproducirmusica();
 		this.listapersonajes = rellenarPersonajes();
 		this.frameprincipal.panelprincipal.BtnMusica.addActionListener(this);
 		this.frameprincipal.panelprincipal.BtnModoEnfrentamiento.addActionListener(this);
@@ -37,6 +37,19 @@ public class ControladorMenu implements ActionListener, MouseListener {
 		this.frameprincipal.manualjuego.LabelVolver.addMouseListener(this);
 
 	}
+	
+	public ControladorMenu(FramePrincipal frameprincipal,List<Personaje>listap) {
+		this.frameprincipal = frameprincipal;
+		this.listapersonajes = listap;
+		this.frameprincipal.panelprincipal.BtnMusica.addActionListener(this);
+		this.frameprincipal.panelprincipal.BtnModoEnfrentamiento.addActionListener(this);
+		this.frameprincipal.panelprincipal.BtnModoHistoria.addActionListener(this);
+		this.frameprincipal.panelprincipal.LabelInformacionPersonajes.addMouseListener(this);
+		this.frameprincipal.panelprincipal.LabelManualJuego.addMouseListener(this);
+		this.frameprincipal.manualjuego.LabelVolver.addMouseListener(this);
+
+	}
+
 
 	@Override
 	public void mouseClicked(MouseEvent arg0) {
@@ -107,11 +120,17 @@ public class ControladorMenu implements ActionListener, MouseListener {
 			frameprincipal.panelpersonajes.setVisible(true);
 			frameprincipal.getContentPane().revalidate();
 			frameprincipal.getContentPane().repaint();
-			ControladorSeleccion controladorseleccion = new ControladorSeleccion(frameprincipal,this.listapersonajes);
+			ControladorSeleccion controladorseleccion = new ControladorSeleccion(frameprincipal,this.listapersonajes,"Enfrentamiento");
 		}
 
 		if (arg0.getSource() == frameprincipal.panelprincipal.BtnModoHistoria) {
-			System.out.println("Entrando al modo historia...");
+			frameprincipal.getContentPane().removeAll(); 
+			frameprincipal.getContentPane().add(frameprincipal.panelpersonajes); 
+			frameprincipal.panelpersonajes.setVisible(true);
+			frameprincipal.getContentPane().revalidate();
+			frameprincipal.getContentPane().repaint();
+			this.listapersonajes = rellenarPersonajes();
+			ControladorSeleccion controladorseleccion = new ControladorSeleccion(frameprincipal,this.listapersonajes,"Historia");
 		}
 
 	}
@@ -147,7 +166,7 @@ public class ControladorMenu implements ActionListener, MouseListener {
 
 		listaPersonajes.add(new Personaje("/recursos/imagenespersonajes/ehonda.gif", "HONDA", "JAPÓN", 40, 1.89, 170,
 				40, 20, 30,
-				"Luchador de sumo profesional de Japón que entra al torneo para demostrar que el sumo es el mejor estilo de lucha del mundo por lo que retará a todo el que pretenda enfrentarse a él.",true));
+				"Luchador de sumo profesional de Japón que entra al torneo para demostrar que el sumo es el mejor estilo de lucha del mundo por lo que retará a todo el que pretenda enfrentarse a él.",false));
 
 		listaPersonajes.add(new Personaje("/recursos/imagenespersonajes/dhalsim.gif", "DHALSIM", "INDIA", 58, 1.76, 65,
 				27, 34, 29,
@@ -155,7 +174,7 @@ public class ControladorMenu implements ActionListener, MouseListener {
 
 		listaPersonajes.add(new Personaje("/recursos/imagenespersonajes/blanka.gif", "BLANKA", "BRASIL", 27, 1.84, 98,
 				29, 34, 27,
-				"Hombre brasileño cuyo cuerpo ha sido infectado con demasiada clorofila proveniente de las selvas donde vive. Es famoso por su movimiento especial eléctrico y sus movimientos rodantes.",false));
+				"Hombre brasileño cuyo cuerpo ha sido infectado con demasiada clorofila proveniente de las selvas donde vive. Es famoso por su movimiento especial eléctrico y sus movimientos rodantes.",true));
 
 		listaPersonajes.add(new Personaje("/recursos/imagenespersonajes/vega.gif", "VEGA", "ESPAÑA", 24, 1.86, 80, 27,
 				39, 24,

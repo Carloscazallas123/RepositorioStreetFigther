@@ -141,7 +141,6 @@ public class Personaje {
 	}
 
 	public void reiniciar() {
-	System.out.println("Reiniciando personaje: " + this.nombre);
 	this.vida = 100;
 	this.energia = 100;
 	}
