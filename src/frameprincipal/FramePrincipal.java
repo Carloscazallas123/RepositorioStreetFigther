@@ -1,10 +1,13 @@
 package frameprincipal;
 
 import java.awt.EventQueue;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.JFrame;
 
 import controladores.ControladorMenu;
+import objetos.Personaje;
 import paneles.PanelEnfrentamiento;
 import paneles.PanelPrincipal;
 import paneles.panelesmenu.PanelDatosPersonajes;

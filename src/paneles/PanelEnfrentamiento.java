@@ -209,7 +209,7 @@ public class PanelEnfrentamiento extends JPanel {
 		
 		LabelInformacion = new JLabel("");
 		LabelInformacion.setFont(new Font("Dialog", Font.BOLD, 15));
-		LabelInformacion.setBounds(368, 408, 282, 17);
+		LabelInformacion.setBounds(342, 410, 317, 17);
 		LabelInformacion.setForeground(Color.WHITE);
 		add(LabelInformacion);
 	}

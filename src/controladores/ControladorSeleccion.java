@@ -4,7 +4,6 @@ import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
-
 import javax.swing.ImageIcon;
 
 import frameprincipal.FramePrincipal;
@@ -14,15 +13,78 @@ public class ControladorSeleccion implements ActionListener{
 	
 		FramePrincipal frame;
 		List<Personaje>listapersonajes;
+		String modo;
 
-		public ControladorSeleccion(FramePrincipal frame,List<Personaje>listapersonajes) {
+		public ControladorSeleccion(FramePrincipal frame,List<Personaje>listapersonajes,String modo) {
 			this.frame = frame;
 			this.listapersonajes = listapersonajes;
+			this.modo = modo;
 			frame.panelpersonajes.BtnRyu.addActionListener(this);
 			frame.panelpersonajes.BtnKen.addActionListener(this);
 			frame.panelpersonajes.BtnChunLi.addActionListener(this);
 			frame.panelpersonajes.BtnGuile.addActionListener(this);
 			frame.panelpersonajes.BtnBlanka.addActionListener(this);
+			
+			for(Personaje p : this.listapersonajes) {
+				if(p.getNombre().equals("ZANGIEF") && p.isDesbloqueado() == false && modo.equals("Historia")) {
+					frame.panelpersonajes.BtnZangief.setEnabled(false);
+				} else if (modo.equals("Enfrentamiento") || (p.getNombre().equals("ZANGIEF") && p.isDesbloqueado() == true )) {
+					frame.panelpersonajes.BtnZangief.setEnabled(true);
+				}
+				if(p.getNombre().equals("DHALSIM") && p.isDesbloqueado() == false  && modo.equals("Historia")) {
+					frame.panelpersonajes.BtnDhalsim.setEnabled(false);
+				} else if (modo.equals("Enfrentamiento") ||(p.getNombre().equals("DHALSIM") && p.isDesbloqueado() == true )) {
+					frame.panelpersonajes.BtnDhalsim.setEnabled(true);
+				}
+				if(p.getNombre().equals("HONDA") && p.isDesbloqueado() == false  && modo.equals("Historia")) {
+					frame.panelpersonajes.BtnEHonda.setEnabled(false);
+				} else if (modo.equals("Enfrentamiento") || (p.getNombre().equals("HONDA") && p.isDesbloqueado() == true )) {
+					frame.panelpersonajes.BtnEHonda.setEnabled(true);
+				}
+				
+				if(p.getNombre().equals("CAMMY")  && p.isDesbloqueado() == false  && modo.equals("Historia")) {
+					frame.panelpersonajes.BtnCammy.setEnabled(false);
+				} else if(modo.equals("Enfrentamiento") || (p.getNombre().equals("CAMMY") && p.isDesbloqueado() == true )) {
+					frame.panelpersonajes.BtnCammy.setEnabled(true);
+				}
+				
+				if(p.getNombre().equals("DEEJAY") && p.isDesbloqueado() == false  && modo.equals("Historia")) {
+					frame.panelpersonajes.BtnDeejay.setEnabled(false);
+				} else if(modo.equals("Enfrentamiento") || (p.getNombre().equals("DEEJAY") && p.isDesbloqueado() == true )) {
+					frame.panelpersonajes.BtnDeejay.setEnabled(true);
+				}
+				
+				if(p.getNombre().equals("THAWK") && p.isDesbloqueado() == false  && modo.equals("Historia")) {
+					frame.panelpersonajes.BtnTHawk.setEnabled(false);
+				} else if (modo.equals("Enfrentamiento") || (p.getNombre().equals("THAWK") && p.isDesbloqueado() == true )) {
+					frame.panelpersonajes.BtnTHawk.setEnabled(true);
+				}
+				
+				if(p.getNombre().equals("BALROG") && p.isDesbloqueado() == false  && modo.equals("Historia")) {
+					frame.panelpersonajes.BtnBalrog.setEnabled(false);
+				} else if(modo.equals("Enfrentamiento") || (p.getNombre().equals("BALROG") && p.isDesbloqueado() == true )) {
+					frame.panelpersonajes.BtnBalrog.setEnabled(true);
+				}
+				
+				if(p.getNombre().equals("VEGA")  && p.isDesbloqueado()== false  && modo.equals("Historia")) {
+					frame.panelpersonajes.BtnVega.setEnabled(false);
+				} else if(modo.equals("Enfrentamiento") || p.isDesbloqueado() == true) {
+					frame.panelpersonajes.BtnVega.setEnabled(true);
+				}
+				
+				if(p.getNombre().equals("SAGAT")  && p.isDesbloqueado() == false  && modo.equals("Historia")) {
+					frame.panelpersonajes.BtnSagat.setEnabled(false);
+				} else if (modo.equals("Enfrentamiento") || (p.getNombre().equals("SAGAT") && p.isDesbloqueado() == true )) {
+					frame.panelpersonajes.BtnSagat.setEnabled(true);
+				}
+				
+				if(p.getNombre().equals("MBISON") & p.isDesbloqueado() == false  && modo.equals("Historia")) {
+					frame.panelpersonajes.BtnMBison.setEnabled(false);
+				} else if(modo.equals("Enfrentamiento") || (p.getNombre().equals("MBISON") && p.isDesbloqueado() == true )) {
+					frame.panelpersonajes.BtnMBison.setEnabled(true);
+				}
+				p.reiniciar();
+			}
 			frame.panelpersonajes.BtnZangief.addActionListener(this);
 			frame.panelpersonajes.BtnDhalsim.addActionListener(this);
 			frame.panelpersonajes.BtnEHonda.addActionListener(this);
@@ -41,8 +103,6 @@ public class ControladorSeleccion implements ActionListener{
 
 		@Override
 		public void actionPerformed(ActionEvent e) {
-
-			// ---------------- MARCAR PERSONAJE ----------------
 
 			if (e.getSource() == frame.panelpersonajes.BtnRyu) {
 				frame.panelpersonajes.marcarPersonaje(frame.panelpersonajes.BtnRyu, "ryu");
@@ -105,30 +165,56 @@ public class ControladorSeleccion implements ActionListener{
 				}
 				
 				cpu = this.listapersonajes.get((int)(Math.random()*this.listapersonajes.size()));
-				if(cpu == null) {
-					cpu = jugador;
+				while(cpu.isDesbloqueado() == false) {
+					cpu = this.listapersonajes.get((int)(Math.random()*this.listapersonajes.size()));
 				}
-				System.out.println("Personaje elegido por la cpu: " + cpu.getNombre());
-				System.out.println(cpu.toString());
-				System.out.println("Personaje elegido por el jugador: " + jugador.getNombre());
-				System.out.println(jugador.toString());
-				frame.panelpersonajes.LabelSeleccionado.setText(nombre.toUpperCase());
-				frame.panelpersonajes.setVisible(false);
-				frame.panelenfrentamiento.setVisible(true);
 				
-				ImageIcon iconOriginal = new ImageIcon(getClass().getResource(jugador.getUrlimagen()));
-				Image imagenRedimensionada = iconOriginal.getImage().getScaledInstance(320, 320, Image.SCALE_DEFAULT);
-				frame.panelenfrentamiento.LabelImagenJugador.setIcon(new ImageIcon(imagenRedimensionada));
-				iconOriginal = new ImageIcon(getClass().getResource(cpu.getUrlimagen()));
-				imagenRedimensionada = iconOriginal.getImage().getScaledInstance(320, 320, Image.SCALE_DEFAULT);
-				frame.panelenfrentamiento.LabelImagenEnemigo.setIcon(new ImageIcon(imagenRedimensionada));
-				ControladorEnfrentamiento controladorenfrentamiento = new ControladorEnfrentamiento(frame,jugador,cpu);
+				if(modo.equals("Enfrentamiento")) {
+					frame.panelpersonajes.LabelSeleccionado.setText(nombre.toUpperCase());
+					frame.panelpersonajes.setVisible(false);
+					frame.panelenfrentamiento.setVisible(true);
+					
+					ImageIcon iconOriginal = new ImageIcon(getClass().getResource(jugador.getUrlimagen()));
+					Image imagenRedimensionada = iconOriginal.getImage().getScaledInstance(320, 320, Image.SCALE_DEFAULT);
+					frame.panelenfrentamiento.LabelImagenJugador.setIcon(new ImageIcon(imagenRedimensionada));
+					iconOriginal = new ImageIcon(getClass().getResource(cpu.getUrlimagen()));
+					imagenRedimensionada = iconOriginal.getImage().getScaledInstance(320, 320, Image.SCALE_DEFAULT);
+					frame.panelenfrentamiento.LabelImagenEnemigo.setIcon(new ImageIcon(imagenRedimensionada));
+					ControladorEnfrentamiento controladorenfrentamiento = new ControladorEnfrentamiento(frame,jugador,cpu,modo,this.listapersonajes);
+					
+					frame.getContentPane().removeAll();
+					frame.getContentPane().add(frame.panelenfrentamiento);
+					frame.panelenfrentamiento.setVisible(true);
+					frame.revalidate();
+					frame.repaint();
+				}
 				
-				frame.getContentPane().removeAll();
-				frame.getContentPane().add(frame.panelenfrentamiento);
-				frame.panelenfrentamiento.setVisible(true);
-				frame.revalidate();
-				frame.repaint();
+				if(modo.equals("Historia")) {
+					
+					cpu = this.listapersonajes.get((int)(Math.random()*this.listapersonajes.size()));
+					while(cpu.isDesbloqueado() == true) {
+						cpu = this.listapersonajes.get((int)(Math.random()*this.listapersonajes.size()));
+					}
+					
+					frame.panelpersonajes.LabelSeleccionado.setText(nombre.toUpperCase());
+					frame.panelpersonajes.setVisible(false);
+					frame.panelenfrentamiento.setVisible(true);
+					
+					ImageIcon iconOriginal = new ImageIcon(getClass().getResource(jugador.getUrlimagen()));
+					Image imagenRedimensionada = iconOriginal.getImage().getScaledInstance(320, 320, Image.SCALE_DEFAULT);
+					frame.panelenfrentamiento.LabelImagenJugador.setIcon(new ImageIcon(imagenRedimensionada));
+					iconOriginal = new ImageIcon(getClass().getResource(cpu.getUrlimagen()));
+					imagenRedimensionada = iconOriginal.getImage().getScaledInstance(320, 320, Image.SCALE_DEFAULT);
+					frame.panelenfrentamiento.LabelImagenEnemigo.setIcon(new ImageIcon(imagenRedimensionada));
+					ControladorEnfrentamiento controladorenfrentamiento = new ControladorEnfrentamiento(frame,jugador,cpu,modo,1,this.listapersonajes);
+					
+					frame.getContentPane().removeAll();
+					frame.getContentPane().add(frame.panelenfrentamiento);
+					frame.panelenfrentamiento.setVisible(true);
+					frame.revalidate();
+					frame.repaint();
+				}
+				
 			}
 			
 			if (e.getSource() == frame.panelpersonajes.BtnVolver) {
@@ -137,6 +223,7 @@ public class ControladorSeleccion implements ActionListener{
 				frame.panelprincipal.setVisible(true);
 				frame.revalidate();
 				frame.repaint();
+					ControladorMenu controladormenu= new ControladorMenu(this.frame,this.listapersonajes);
 			}
 		}
 	}
