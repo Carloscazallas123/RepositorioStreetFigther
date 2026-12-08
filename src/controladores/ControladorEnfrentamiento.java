@@ -31,7 +31,6 @@ public class ControladorEnfrentamiento implements ActionListener {
 			List<Personaje> lista) {
 		String modov = modo;
 		if(modov.equals("Enfrentamiento")) {
-			System.out.println("Controlador modo enfrentamiento");
 			this.frame = frame;
 			this.modo = modo;
 			this.listapersonajes = lista;
@@ -84,7 +83,6 @@ public class ControladorEnfrentamiento implements ActionListener {
 	public ControladorEnfrentamiento(FramePrincipal frame, Personaje j, Personaje c, String modo, int numeropelea,
 			List<Personaje> lista) {
 		if(modo.equals("Historia")) {
-			System.out.println("Controlador modo historia");
 			this.frame = frame;
 			this.numeropelea = numeropelea;
 			this.modo = modo;
@@ -196,7 +194,6 @@ public class ControladorEnfrentamiento implements ActionListener {
 		}
 		if (accionJugador.equals("defender")) {
 			if (jugador.getEnergia() <= 0) {
-				System.out.println("Falta de energia");
 			} else {
 				valorJugador = (int) (Math.random() * jugador.getVelocidad());
 			}
@@ -207,7 +204,6 @@ public class ControladorEnfrentamiento implements ActionListener {
 
 		if (accionCpu.equals("atacar")) {
 			if (jugador.getEnergia() <= 0) {
-				System.out.println("Falta de energia");
 			} else {
 				valorCpu = (int) (Math.random() * cpu.getPotencia());
 			}
@@ -215,7 +211,6 @@ public class ControladorEnfrentamiento implements ActionListener {
 
 		if (accionCpu.equals("defender")) {
 			if (jugador.getEnergia() <= 0) {
-				System.out.println("Falta de energia");
 			} else {
 				valorCpu = (int) (Math.random() * cpu.getVelocidad());
 			}
@@ -299,10 +294,6 @@ public class ControladorEnfrentamiento implements ActionListener {
 			jugador.setEnergia(jugador.getEnergia() + valorJugador);
 			cpu.setEnergia(cpu.getEnergia() + valorCpu);
 		}
-
-		String resultado = "Tu: " + accionJugador + " (" + valorJugador + ")   CPU: " + accionCpu + " (" + valorCpu
-				+ ")";
-		frame.panelenfrentamiento.LabelInformacion.setText(resultado);
 		actualizarBarras();
 
 		if (jugador.getVida() <= 0 || cpu.getVida() <= 0) {
@@ -314,32 +305,23 @@ public class ControladorEnfrentamiento implements ActionListener {
 			Image imagenRedimensionada = iconOriginal.getImage().getScaledInstance(170, 190, Image.SCALE_SMOOTH);
 			ImageIcon iconEscalado = new ImageIcon(imagenRedimensionada);
 			frame.panelenfrentamiento.LabelImagenVS.setIcon(iconEscalado);
-			String resultadofinal = "";
 			if (jugador.getVida() <= 0 && cpu.getVida() <= 0) {
 				if (valorCpu > valorJugador) {
 					frame.panelenfrentamiento.LabelImagenEnemigo.setIcon(
 							convertirAGris((ImageIcon) frame.panelenfrentamiento.LabelImagenEnemigo.getIcon()));
-					resultadofinal = "¡HAS GANADO! " + jugador.getNombre() + " derrota a " + cpu.getNombre();
-					frame.panelenfrentamiento.LabelInformacion.setText(resultadofinal);
 					victoria = true;
 				} else {
 					frame.panelenfrentamiento.LabelImagenJugador.setIcon(
 							convertirAGris((ImageIcon) frame.panelenfrentamiento.LabelImagenJugador.getIcon()));
-					resultadofinal = "¡HAS PERDIDO! " + cpu.getNombre() + " derrota a " + jugador.getNombre();
-					frame.panelenfrentamiento.LabelInformacion.setText(resultadofinal);
 				}
 			} else if (cpu.getVida() <= 0) {
 				frame.panelenfrentamiento.LabelImagenEnemigo
 						.setIcon(convertirAGris((ImageIcon) frame.panelenfrentamiento.LabelImagenEnemigo.getIcon()));
-				resultadofinal = "¡HAS GANADO! " + jugador.getNombre() + " derrota a " + cpu.getNombre();
-				frame.panelenfrentamiento.LabelInformacion.setText(resultadofinal);
 				victoria = true;
 
 			} else {
 				frame.panelenfrentamiento.LabelImagenJugador
 						.setIcon(convertirAGris((ImageIcon) frame.panelenfrentamiento.LabelImagenJugador.getIcon()));
-				resultadofinal = "¡HAS PERDIDO! " + cpu.getNombre() + " derrota a " + jugador.getNombre();
-				frame.panelenfrentamiento.LabelInformacion.setText(resultadofinal);
 			}
 
 			if (this.modo.equals("Enfrentamiento")) {
@@ -357,8 +339,7 @@ public class ControladorEnfrentamiento implements ActionListener {
 			} 
 			if (this.modo.equals("Historia")) {
 				siguienteCombate = numeropelea + 1;
-
-				// Se han ganado los 5 rivales aleatorios y el 6.º combate contra M.Bison (siguienteCombate llega a 7)
+				
 				if (siguienteCombate > 6) {
 					if (victoria) {
 						String mensajeFinal = "¡Felicidades! Has completado el Modo Historia";
@@ -468,7 +449,6 @@ public class ControladorEnfrentamiento implements ActionListener {
 		desbloquearpersonajealeatorio(listapersonajes);
 	} else {
 		listapersonaje.get(alet).setDesbloqueado(true);
-		System.out.println("Personaje Desbloqueado: " + listapersonaje.get(alet).getNombre());
 	}
 	}
 }
