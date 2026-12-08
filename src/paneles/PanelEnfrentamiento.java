@@ -16,31 +16,26 @@ import java.awt.Image;
 public class PanelEnfrentamiento extends JPanel {
 
 	private static final long serialVersionUID = 1L;
-
-	// Parte de arriba
+	
 	public JProgressBar BarraVidaJugador;
 	public JProgressBar BarraVidaEnemigo;
-	public JLabel LabelKO;
 	public JLabel LabelVidaJugador;
 	public JLabel LabelVidaEnemigo;
 	public JLabel LabelTiempo;
 	public JLabel LabelNombreJugador;
 	public JLabel LabelNombreEnemigo;
-
-	// Centro
 	public JLabel LabelImagenJugador;
 	public JLabel LabelImagenEnemigo;
 	public JButton BtnAtacar;
 	public JButton BtnDefender;
 	public JButton BtnDescansar;
-
-	// Parte de abajo
 	public JButton BtnVolver;
 	public JLabel LabelEnergiaJugador;
 	public JLabel LabelEnergiaEnemigo;
 	public JProgressBar BarraEnergiaJugador;
 	public JProgressBar BarraEnergiaEnemigo;
 	public JLabel LabelInformacion;
+	public JLabel LabelImagenVS;
 
 	/**
 	 * Create the panel.
@@ -49,8 +44,6 @@ public class PanelEnfrentamiento extends JPanel {
 		setBounds(0, 0, 1035, 580);
 		setLayout(null);
 		setBackground(new Color(20, 20, 40));   
-
-		// ---------------- JUGADOR (arriba izquierda) ----------------
 
 		LabelNombreJugador = new JLabel();
 		LabelNombreJugador.setBounds(40, 15, 300, 40);
@@ -72,8 +65,6 @@ public class PanelEnfrentamiento extends JPanel {
 		LabelVidaJugador.setForeground(new Color(50, 205, 50));
 		add(LabelVidaJugador);
 
-		// ---------------- TIEMPO (arriba centro) ----------------
-
 		LabelTiempo = new JLabel("45");
 		LabelTiempo.setBounds(451, 15, 100, 80);
 		LabelTiempo.setHorizontalAlignment(SwingConstants.CENTER);
@@ -83,8 +74,6 @@ public class PanelEnfrentamiento extends JPanel {
 		LabelTiempo.setBackground(new Color(230, 90, 20));      
 		LabelTiempo.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
 		add(LabelTiempo);
-
-		// ---------------- ENEMIGO (arriba derecha) ----------------
 
 		LabelNombreEnemigo = new JLabel();
 		LabelNombreEnemigo.setBounds(663, 15, 300, 40);
@@ -108,8 +97,7 @@ public class PanelEnfrentamiento extends JPanel {
 		LabelVidaEnemigo.setFont(new Font("Impact", Font.PLAIN, 22));
 		LabelVidaEnemigo.setForeground(new Color(50, 205, 50));
 		add(LabelVidaEnemigo);
-
-		// ---------------- IMAGENES Y "VS" ----------------
+		
 
 		LabelImagenJugador = new JLabel("");
 		LabelImagenJugador.setBounds(60, 135, 260, 290);
@@ -129,14 +117,7 @@ public class PanelEnfrentamiento extends JPanel {
 		LabelImagenEnemigo.setBorder(BorderFactory.createLineBorder(new Color(255, 80, 80), 4)); 
 		add(LabelImagenEnemigo);
 
-		LabelKO = new JLabel("VS");
-		LabelKO.setBounds(401, 210, 200, 120);
-		LabelKO.setHorizontalAlignment(SwingConstants.CENTER);
-		LabelKO.setFont(new Font("Impact", Font.ITALIC, 100));
-		LabelKO.setForeground(new Color(255, 215, 0));          
-		add(LabelKO);
-
-		// ---------------- ENERGIA (debajo de cada imagen) ----------------
+		
 
 		LabelEnergiaJugador = new JLabel("100");
 		LabelEnergiaJugador.setBounds(60, 435, 40, 20);
@@ -168,11 +149,9 @@ public class PanelEnfrentamiento extends JPanel {
 		LabelEnergiaEnemigo.setForeground(new Color(255, 215, 0));
 		add(LabelEnergiaEnemigo);
 
-		// ---------------- BOTONES (abajo, en fila) ----------------
-
 		BtnAtacar = new JButton("ATACAR");
 		BtnAtacar.setBounds(216, 485, 180, 55);
-		BtnAtacar.setBackground(new Color(200, 40, 40));          // rojo
+		BtnAtacar.setBackground(new Color(200, 40, 40));          
 		BtnAtacar.setForeground(Color.WHITE);
 		BtnAtacar.setFocusPainted(false);
 		BtnAtacar.setFont(new Font("Impact", Font.PLAIN, 24));
@@ -181,7 +160,7 @@ public class PanelEnfrentamiento extends JPanel {
 
 		BtnDefender = new JButton("DEFENDER");
 		BtnDefender.setBounds(411, 485, 180, 55);
-		BtnDefender.setBackground(new Color(40, 90, 200));        // azul
+		BtnDefender.setBackground(new Color(40, 90, 200));        
 		BtnDefender.setForeground(Color.WHITE);
 		BtnDefender.setFocusPainted(false);
 		BtnDefender.setFont(new Font("Impact", Font.PLAIN, 24));
@@ -190,7 +169,7 @@ public class PanelEnfrentamiento extends JPanel {
 
 		BtnDescansar = new JButton("DESCANSAR");
 		BtnDescansar.setBounds(606, 485, 180, 55);
-		BtnDescansar.setBackground(new Color(40, 150, 70));       // verde
+		BtnDescansar.setBackground(new Color(40, 150, 70));       
 		BtnDescansar.setForeground(Color.WHITE);
 		BtnDescansar.setFocusPainted(false);
 		BtnDescansar.setFont(new Font("Impact", Font.PLAIN, 24));
@@ -212,5 +191,13 @@ public class PanelEnfrentamiento extends JPanel {
 		LabelInformacion.setBounds(342, 410, 317, 17);
 		LabelInformacion.setForeground(Color.WHITE);
 		add(LabelInformacion);
+		
+		LabelImagenVS = new JLabel("");
+		iconOriginal = new ImageIcon(getClass().getResource("/recursos/LogoVersus.png"));
+		imagenRedimensionada = iconOriginal.getImage().getScaledInstance(190, 190, Image.SCALE_SMOOTH);
+		iconEscalado = new ImageIcon(imagenRedimensionada);
+		LabelImagenVS.setIcon(iconEscalado);
+		LabelImagenVS.setBounds(386, 173, 221, 244);
+		add(LabelImagenVS);
 	}
 }
