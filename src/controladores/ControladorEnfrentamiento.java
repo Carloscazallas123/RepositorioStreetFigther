@@ -9,8 +9,6 @@ import java.awt.color.ColorSpace;
 import java.awt.image.BufferedImage;
 import java.awt.image.ColorConvertOp;
 import javax.swing.ImageIcon;
-
-import javax.swing.JOptionPane;
 import javax.swing.Timer;
 
 import frameprincipal.FramePrincipal;

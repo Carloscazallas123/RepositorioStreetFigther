@@ -15,7 +15,6 @@ public class PanelPersonajes extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 
-	// Botones de los personajes
 	public JButton BtnRyu;
 	public JButton BtnKen;
 	public JButton BtnChunLi;
@@ -34,8 +33,6 @@ public class PanelPersonajes extends JPanel {
 	public JLabel LabelSeleccionado;
 	public JButton BtnSeleccionar;
 	public JButton BtnVolver;
-
-	// Personaje que esta marcado ahora mismo (null = ninguno)
 	public String personajeMarcado = null;
 
 	/**
@@ -49,9 +46,7 @@ public class PanelPersonajes extends JPanel {
 		ImageIcon iconOriginal;
 		Image imagenRedimensionada;
 
-		// ---------------- FILA 1 ----------------
 
-		// RYU
 		BtnRyu = new JButton("");
 		BtnRyu.setBounds(86, 20, 150, 130);
 		BtnRyu.setBackground(new Color(40, 40, 70));
@@ -62,7 +57,7 @@ public class PanelPersonajes extends JPanel {
 		BtnRyu.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnRyu);
 
-		// KEN
+
 		BtnKen = new JButton("");
 		BtnKen.setBounds(256, 20, 150, 130);
 		BtnKen.setBackground(new Color(40, 40, 70));
@@ -73,7 +68,7 @@ public class PanelPersonajes extends JPanel {
 		BtnKen.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnKen);
 
-		// CHUN-LI
+
 		BtnChunLi = new JButton("");
 		BtnChunLi.setBounds(426, 20, 150, 130);
 		BtnChunLi.setBackground(new Color(40, 40, 70));
@@ -84,7 +79,7 @@ public class PanelPersonajes extends JPanel {
 		BtnChunLi.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnChunLi);
 
-		// GUILE
+
 		BtnGuile = new JButton("");
 		BtnGuile.setBounds(596, 20, 150, 130);
 		BtnGuile.setBackground(new Color(40, 40, 70));
@@ -95,7 +90,7 @@ public class PanelPersonajes extends JPanel {
 		BtnGuile.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnGuile);
 
-		// BLANKA
+
 		BtnBlanka = new JButton("");
 		BtnBlanka.setBounds(766, 20, 150, 130);
 		BtnBlanka.setBackground(new Color(40, 40, 70));
@@ -106,9 +101,7 @@ public class PanelPersonajes extends JPanel {
 		BtnBlanka.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnBlanka);
 
-		// ---------------- FILA 2 ----------------
 
-		// ZANGIEF
 		BtnZangief = new JButton("");
 		BtnZangief.setBounds(86, 165, 150, 130);
 		BtnZangief.setBackground(new Color(40, 40, 70));
@@ -119,7 +112,7 @@ public class PanelPersonajes extends JPanel {
 		BtnZangief.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnZangief);
 
-		// DHALSIM
+
 		BtnDhalsim = new JButton("");
 		BtnDhalsim.setBounds(256, 165, 150, 130);
 		BtnDhalsim.setBackground(new Color(40, 40, 70));
@@ -130,7 +123,7 @@ public class PanelPersonajes extends JPanel {
 		BtnDhalsim.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnDhalsim);
 
-		// EHONDA
+
 		BtnEHonda = new JButton("");
 		BtnEHonda.setBounds(426, 165, 150, 130);
 		BtnEHonda.setBackground(new Color(40, 40, 70));
@@ -141,7 +134,6 @@ public class PanelPersonajes extends JPanel {
 		BtnEHonda.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnEHonda);
 
-		// CAMMY
 		BtnCammy = new JButton("");
 		BtnCammy.setBounds(596, 165, 150, 130);
 		BtnCammy.setBackground(new Color(40, 40, 70));
@@ -152,7 +144,7 @@ public class PanelPersonajes extends JPanel {
 		BtnCammy.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnCammy);
 
-		// DEEJAY
+
 		BtnDeejay = new JButton("");
 		BtnDeejay.setBounds(766, 165, 150, 130);
 		BtnDeejay.setBackground(new Color(40, 40, 70));
@@ -162,10 +154,8 @@ public class PanelPersonajes extends JPanel {
 		imagenRedimensionada = iconOriginal.getImage().getScaledInstance(120, 120, Image.SCALE_DEFAULT);
 		BtnDeejay.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnDeejay);
-
-		// ---------------- FILA 3 ----------------
-
-		// THAWK
+		
+		
 		BtnTHawk = new JButton("");
 		BtnTHawk.setBounds(86, 310, 150, 130);
 		BtnTHawk.setBackground(new Color(40, 40, 70));
@@ -176,7 +166,7 @@ public class PanelPersonajes extends JPanel {
 		BtnTHawk.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnTHawk);
 
-		// BALROG
+
 		BtnBalrog = new JButton("");
 		BtnBalrog.setBounds(256, 310, 150, 130);
 		BtnBalrog.setBackground(new Color(40, 40, 70));
@@ -187,7 +177,7 @@ public class PanelPersonajes extends JPanel {
 		BtnBalrog.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnBalrog);
 
-		// VEGA
+
 		BtnVega = new JButton("");
 		BtnVega.setBounds(426, 310, 150, 130);
 		BtnVega.setBackground(new Color(40, 40, 70));
@@ -198,7 +188,7 @@ public class PanelPersonajes extends JPanel {
 		BtnVega.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnVega);
 
-		// SAGAT
+
 		BtnSagat = new JButton("");
 		BtnSagat.setBounds(596, 310, 150, 130);
 		BtnSagat.setBackground(new Color(40, 40, 70));
@@ -209,7 +199,7 @@ public class PanelPersonajes extends JPanel {
 		BtnSagat.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnSagat);
 
-		// MBISON
+
 		BtnMBison = new JButton("");
 		BtnMBison.setBounds(766, 310, 150, 130);
 		BtnMBison.setBackground(new Color(40, 40, 70));
@@ -220,7 +210,7 @@ public class PanelPersonajes extends JPanel {
 		BtnMBison.setIcon(new ImageIcon(imagenRedimensionada));
 		add(BtnMBison);
 
-		// ---------------- PARTE DE ABAJO ----------------
+
 
 		LabelSeleccionado = new JLabel("Elige un personaje");
 		LabelSeleccionado.setBounds(301, 445, 400, 35);
@@ -236,7 +226,7 @@ public class PanelPersonajes extends JPanel {
 		BtnSeleccionar.setFocusPainted(false);
 		BtnSeleccionar.setFont(new Font("Impact", Font.PLAIN, 24));
 		BtnSeleccionar.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
-		BtnSeleccionar.setEnabled(false);   // no se puede pulsar hasta marcar un personaje
+		BtnSeleccionar.setEnabled(false); 
 		add(BtnSeleccionar);
 
 		BtnVolver = new JButton("VOLVER");
@@ -248,10 +238,7 @@ public class PanelPersonajes extends JPanel {
 		BtnVolver.setBorder(BorderFactory.createLineBorder(Color.WHITE, 2));
 		add(BtnVolver);
 	}
-
-	/**
-	 * Quita el borde amarillo a todos los personajes.
-	 */
+	
 	public void quitarMarcas() {
 		BtnRyu.setBorder(BorderFactory.createLineBorder(Color.GRAY, 3));
 		BtnKen.setBorder(BorderFactory.createLineBorder(Color.GRAY, 3));
@@ -269,10 +256,7 @@ public class PanelPersonajes extends JPanel {
 		BtnSagat.setBorder(BorderFactory.createLineBorder(Color.GRAY, 3));
 		BtnMBison.setBorder(BorderFactory.createLineBorder(Color.GRAY, 3));
 	}
-
-	/**
-	 * Marca un personaje: le pone borde amarillo y guarda su nombre.
-	 */
+	
 	public void marcarPersonaje(JButton boton, String nombre) {
 		quitarMarcas();
 		boton.setBorder(BorderFactory.createLineBorder(new Color(255, 215, 0), 6));

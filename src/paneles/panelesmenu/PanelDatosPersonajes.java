@@ -35,31 +35,23 @@ public class PanelDatosPersonajes extends JPanel {
 
 		Color azul = new Color(80, 170, 255);
 
-		// ---------------- IMAGEN (izquierda) ----------------
-
 		LabelImagen = new JLabel("");
 		LabelImagen.setBounds(40, 30, 320, 400);
 		LabelImagen.setHorizontalAlignment(SwingConstants.CENTER);
 		LabelImagen.setBorder(BorderFactory.createLineBorder(azul, 4));
 		add(LabelImagen);
 
-		// ---------------- DESPLEGABLE (debajo de la imagen) ----------------
-
 		ComboPersonajes = new JComboBox<String>();
 		ComboPersonajes.setBounds(40, 450, 320, 45);
 		ComboPersonajes.setFont(new Font("Impact", Font.PLAIN, 22));
 		add(ComboPersonajes);
-
-		// ---------------- NOMBRE GRANDE ----------------
 
 		LabelNombre = new JLabel("");
 		LabelNombre.setBounds(400, 20, 560, 70);
 		LabelNombre.setFont(new Font("Impact", Font.PLAIN, 60));
 		LabelNombre.setForeground(Color.WHITE);
 		add(LabelNombre);
-
-		// ---------------- EDAD / ALTURA / PESO (en fila) ----------------
-
+		
 		JLabel LabelTituloEdad = new JLabel("EDAD");
 		LabelTituloEdad.setBounds(400, 95, 170, 18);
 		LabelTituloEdad.setFont(new Font("Arial", Font.BOLD, 13));
@@ -95,8 +87,6 @@ public class PanelDatosPersonajes extends JPanel {
 		LabelPeso.setFont(new Font("Impact", Font.PLAIN, 24));
 		LabelPeso.setForeground(azul);
 		add(LabelPeso);
-
-		// ---------------- ESTADISTICAS (en columna) ----------------
 
 		JLabel LabelTituloPotencia = new JLabel("POTENCIA");
 		LabelTituloPotencia.setBounds(400, 165, 200, 40);
